@@ -1,0 +1,48 @@
+CC = g++
+
+# C++ compiler options
+CXXFLAGS = -W -Wall -O3 -I . -std=c++14  # for release
+# CXXFLAGS = -W -Wall -O0 -I . -g -std=c++14  # for debug
+
+# C/C++ preprocessor options
+CPPFLAGS =
+interactive: CPPFLAGS = -D INTERACTIVE
+curses_test: CPPFLAGS = -D INTERACTIVE
+
+# Linker options
+LDFLAGS =
+interactive: LDFLAGS = -lncurses
+curses_test: LDFLAGS = -lncurses
+
+# Directory of source files
+SRC_DIR = .
+
+# Directory of object files
+OBJ_DIR = .
+
+SRCS = $(filter-out $(wildcard $(SRC_DIR)/curses_test/*), $(wildcard $(SRC_DIR)/*.cpp) $(wildcard $(SRC_DIR)/**/*.cpp))
+
+OBJS = $(SRCS:.cpp=.o)
+OBJECTS = $(OBJS)
+
+OUT = game
+
+
+.PHONY: all clean
+
+all: grading
+
+grading: $(OBJECTS)
+	$(CC) $(CXXFLAGS) $(CPPFLAGS) -o $(OUT) $(OBJECTS) $(LDFLAGS)
+
+interactive: $(OBJECTS)
+	$(CC) $(CXXFLAGS) $(CPPFLAGS) -o $(OUT) $(OBJECTS) $(LDFLAGS)
+
+%.o: %.cpp
+	$(CC) $(CXXFLAGS) $(CPPFLAGS) -o $@ -c $< $(LDFLAGS)
+
+curses_test: curses_test/curses_test.cpp utils/Terminal.o
+	$(CC) $(CXXFLAGS) $(CPPFLAGS) -o curses_test/curses_test curses_test/curses_test.cpp utils/Terminal.o -I curses_test $(LDFLAGS)
+
+clean:
+	rm -f game curses_test/curses_test curses_test/curses_test.o $(OBJECTS)

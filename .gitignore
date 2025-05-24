@@ -1,0 +1,5 @@
+.vscode
+*.o
+game
+curses_test/curses_test
+outputs
