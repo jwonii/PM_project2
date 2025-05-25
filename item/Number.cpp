@@ -10,6 +10,12 @@ Number::Number(CellObjBase* obj, int value) : ItemBase(obj), value(value)
 //////////     TODO     ////////////////////////////////////
 /** If there are any overridden functions in Number.hpp, implement them.
  */
+ItemType Number::GetType() const {
+    return ItemType::NUMBER;
+}
 
+char Number::GetIcon() const {
+    return '0' + this->value;
+}
 
 //////////   TODO END   ////////////////////////////////////

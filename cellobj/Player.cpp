@@ -17,7 +17,19 @@ bool Player::TryPush(Direction dir)
      *  4. If the neighbor had an object, then TryMove that object in that direction and return the result.
      *  5. If any one of 2 to 4 is false, then return false.
      */
+    Cell* current = this->parent;
+    Cell* neighbor = current->GetNeighbor(dir);
+    if (neighbor == nullptr || neighbor->GetType() == CellType::WALL) return false;
 
+    CellObjBase* target = neighbor->GetObject();
+
+    if (target == nullptr) {
+        return this->TryMove(dir);
+    }
+
+    if (!target->TryMove(dir)) return false;
+
+    return this->TryMove(dir);
 
     //////////   TODO END   ////////////////////////////////////
 }

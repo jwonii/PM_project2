@@ -8,7 +8,6 @@ class Wall : public Cell
 public:
     Wall(Map* map, int row, int col);
 
-    CellType GetType() const override { return CellType::WALL; }
 
     //////////     TODO     ////////////////////////////////////
     /** Override virtual functions from Cell.
@@ -26,6 +25,9 @@ public:
     /** Implement Cell::GetIcon (if needed).
      *  Default icon is ' ', but if this cell has an object, then return the object's icon.
      */
+    CellType GetType() const override;
+    AttrType GetAttr() const override;
+    char GetIcon() const override;
 
     //////////   TODO END   ////////////////////////////////////
 };

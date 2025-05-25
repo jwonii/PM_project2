@@ -21,6 +21,9 @@ public:
     virtual ~Cell();
 
     void InitObject(ObjectType objType);
+
+    void InitObject(CellObjBase* obj); 
+
     void RemoveObject() { delete this->obj; this->obj = nullptr; }
     CellObjBase* GetObject() const { return this->obj; }
     void SwapObject(Cell* other);

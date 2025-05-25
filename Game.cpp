@@ -184,7 +184,19 @@ void Game::AskExit()
      *    - do not quit immediately; just set gameState to GAMEOVER.
      *  Press ‘Z’ to resume the game and clear the terminal message.
      */
-
+    while (true) {
+        Command cmd = Terminal::GetCommand();
+        if (cmd == Command::EXIT)
+        {
+            this->gameState = GameState::GAMEOVER;
+            return;
+        }
+        else if (cmd == Command::UNDO)
+        {
+            Terminal::ClearMessage();
+            return;
+        }
+    }
 
     //////////   TODO END   ////////////////////////////////////
 }
@@ -203,6 +215,22 @@ void Game::Move(Direction dir)
      *  4. Spawn ghosts.
      *  5. Check if the game’s clear condition is met, and change the game state.
      */
+
+    //3
+    Save();  // for Undo
+    this->map->RemoveGhosts();
+
+    for (auto* obj : map->objects[ObjectType::PLAYER]) {
+        auto* player = dynamic_cast<Player*>(obj);
+        if (player) player->TryPush(dir);
+    }
+
+    this->map->SpawnGhosts();
+
+    if (this->map->IsCleared()) {
+        this->gameState = GameState::CLEARED;
+    }
+
 
 
     //////////   TODO END   ////////////////////////////////////

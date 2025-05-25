@@ -31,9 +31,36 @@ void Cell::InitObject(ObjectType objType)
      *  2. Check objType and make corresponding object.
      *  3. push_back the object to the corresponding map->objects[].
      */
+    if (this->obj != nullptr) delete this->obj;
 
+    switch (objType)
+    {
+        case ObjectType::PLAYER:
+            this->obj = new Player(this);
+            break;
+        case ObjectType::BOX:
+            this->obj = new Box(this);
+            break;
+        case ObjectType::GHOST:
+            this->obj = new Ghost(this);
+            break;
+        default:
+            this->obj = nullptr; // nothing
+            break;
+    }
+
+    if (this->obj != nullptr)
+    {
+        this->parent->objects[objType].push_back(this->obj);
+    }
 
     //////////   TODO END   ////////////////////////////////////
+}
+
+void Cell::InitObject(CellObjBase* obj)
+{
+    this->obj = obj;
+    obj->parent = this;
 }
 
 void Cell::SwapObject(Cell* other)
@@ -44,7 +71,9 @@ void Cell::SwapObject(Cell* other)
      *  2. If other->obj exists: change parent of other->obj.
      *  3. Swap this->obj and other->obj.
      */
-
+    std::swap(this->obj, other->obj);
+    if (this->obj) this->obj->parent = this;
+    if (other->obj) other->obj->parent = other;
 
     //////////   TODO END   ////////////////////////////////////
 }
@@ -84,7 +113,24 @@ Cell* Cell::GetNeighbor(Direction dir) const
      *  If the cell is placed at the border of the map and the direction is outside the map, return nullptr.
      *  Else return the neighbor cell.
      */
+    int dr = 0, dc = 0;
 
+    switch (dir)
+    {
+        case Direction::UP:    dr = -1; break;
+        case Direction::DOWN:  dr = 1;  break;
+        case Direction::LEFT:  dc = -1; break;
+        case Direction::RIGHT: dc = 1;  break;
+    }
+
+    int newRow = this->row + dr;
+    int newCol = this->col + dc;
+
+    if (newRow < 0 || newRow >= parent->GetRowsize() ||
+        newCol < 0 || newCol >= parent->GetColsize())
+        return nullptr;
+
+    return parent->GetCell(newRow, newCol);
 
     //////////   TODO END   ////////////////////////////////////
 }

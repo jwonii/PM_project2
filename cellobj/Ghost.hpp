@@ -23,6 +23,13 @@ public:
      *  No default icon - return the item's icon.
      */
 
+    virtual ObjectType GetType() const override { return ObjectType::GHOST; }
+    virtual AttrType GetAttr() const override { return Terminal::Attr::DIM; }
+
+    virtual char GetIcon() const override {
+        return this->item ? this->item->GetIcon() : '?';
+    }
+    
     //////////   TODO END   ////////////////////////////////////
 };
 

@@ -32,7 +32,19 @@ bool CellObjBase::TryMove(Direction dir)
      *     swap between the neighbor and return true
      *  5. If any one of 2 to 4 is false, then return false
      */
+    Cell* current = this->parent;
+    Cell* neighbor = current->GetNeighbor(dir);
 
+    // 경계 또는 벽이면 이동 불가
+    if (neighbor == nullptr || neighbor->GetType() == CellType::WALL) return false;
+
+    // 이미 객체가 있다면 이동 불가
+    if (neighbor->GetObject() != nullptr) return false;
+
+    // 이동 처리
+    current->RemoveObject();
+    neighbor->InitObject(this);
+    return true;
 
     //////////   TODO END   ////////////////////////////////////
 }
@@ -49,7 +61,38 @@ void CellObjBase::InitItem(char itemIcon)
      *  ‘@’: Do nothing (this indicates an empty player).
      *  else: Don’t care (throwing runtime_error is best).
      */
+    if ('0' <= itemIcon && itemIcon <= '9') {
+        this->item = new Number(this, itemIcon - '0');
+    } 
+    else if (itemIcon == '+' || itemIcon == '-' || itemIcon == '*') {
+        OpType optype;
+        if (itemIcon == '+') optype = OpType::ADD;
+        else if (itemIcon == '-') optype = OpType::SUB;
+        else optype = OpType::MUL;
+        this->item = new Operator(this, optype);
+    } 
+    else if (itemIcon == '=') {
+        Equal* equal = new Equal(this);
+        this->item = equal;
 
+        Map* map = this->parent->parent;
+        map->equals.push_back(equal);
+    }
+    else if (itemIcon == 'a') {
+        this->item = new Number(this, 1);
+    } 
+    else if (itemIcon == 'o') {
+        this->item = new Number(this, 0);
+    } 
+    else if (itemIcon == 'e') {
+        this->item = new Number(this, 3);
+    } 
+    else if (itemIcon == '@') {
+        this->item = nullptr;  // empty player
+    } 
+    else {
+        throw std::runtime_error(std::string("Invalid item icon: ") + itemIcon);
+    }
 
     //////////   TODO END   ////////////////////////////////////
 }

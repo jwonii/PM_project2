@@ -25,6 +25,8 @@ public:
      *  Return one of the character '+', '-', '*' that matches this->op.
      */
 
+    ItemType GetType() const override;
+    char GetIcon() const override;
     //////////   TODO END   ////////////////////////////////////
 };
 

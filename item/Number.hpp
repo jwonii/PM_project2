@@ -24,7 +24,9 @@ public:
     /** Implement Number::GetIcon.
      *  Return the value in printable form.
      */
-
+    int GetValue() const { return this->value; }
+    ItemType GetType() const override;
+    char GetIcon() const override;
     //////////   TODO END   ////////////////////////////////////
 };
 

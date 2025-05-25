@@ -25,6 +25,11 @@ public:
     /** Implement Player::GetIcon (if needed).
      *  Default icon is ' ', but if the player has an item, then return the item's icon.
      */
+    virtual ObjectType GetType() const override { return ObjectType::PLAYER; }
+    virtual AttrType GetAttr() const override { return Terminal::Attr::NORMAL; }
+    virtual char GetIcon() const override {
+        return this->item ? this->item->GetIcon() : ' ';
+    }    
 
     //////////   TODO END   ////////////////////////////////////
 };

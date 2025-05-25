@@ -9,4 +9,19 @@ Operator::Operator(CellObjBase* obj, OpType op) : ItemBase(obj), op(op)
  */
 
 
+ItemType Operator::GetType() const
+{
+    return ItemType::OPERATOR;
+}
+
+char Operator::GetIcon() const
+{
+    switch (this->op)
+    {
+        case OpType::ADD: return '+';
+        case OpType::SUB: return '-';
+        case OpType::MUL: return '*';
+    }
+    return '?';  // in case
+}
 //////////   TODO END   ////////////////////////////////////
