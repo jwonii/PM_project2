@@ -10,7 +10,7 @@ public:
     Player(Cell* cell);
 
     bool TryPush(Direction dir);
-    bool TryMove(Direction dir);
+    // bool TryMove(Direction dir);
 
 
 

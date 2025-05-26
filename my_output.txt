@@ -24,6 +24,14 @@ b  b  b  b  `  `
                                                                                                                                                        
                                                                                                                                                        
                                                                                                                                                        
+[DEBUG] obj at row=3, col=2
+[DEBUG] calling TryPush()
+[DEBUG][TryPush] Called
+[DEBUG][TryPush] neighbor is at (3, 3)
+[DEBUG][TryPush] neighbor is empty, trying TryMove()
+[DEBUG][TryMove] called
+[DEBUG][TryMove] calling SwapObject
+[DEBUG][SwapObject] swapping between (3,2) and (3,3)
 b  b  b  b  `  `                                                                                                                                       
 b  `  a 0b  `  `                                                                                                                                       
 b  `  `  b  b  b                                                                                                                                       
@@ -50,6 +58,14 @@ b  b  b  b  `  `
                                                                                                                                                        
                                                                                                                                                        
                                                                                                                                                        
+[DEBUG] obj at row=3, col=3
+[DEBUG] calling TryPush()
+[DEBUG][TryPush] Called
+[DEBUG][TryPush] neighbor is at (3, 4)
+[DEBUG][TryPush] neighbor is empty, trying TryMove()
+[DEBUG][TryMove] called
+[DEBUG][TryMove] calling SwapObject
+[DEBUG][SwapObject] swapping between (3,3) and (3,4)
 b  b  b  b  `  `                                                                                                                                       
 b  `  a 0b  `  `                                                                                                                                       
 b  `  `  b  b  b                                                                                                                                       
@@ -76,6 +92,11 @@ b  b  b  b  `  `
                                                                                                                                                        
                                                                                                                                                        
                                                                                                                                                        
+[DEBUG] obj at row=3, col=4
+[DEBUG] calling TryPush()
+[DEBUG][TryPush] Called
+[DEBUG][TryPush] neighbor is at (3, 5)
+[DEBUG][TryPush] neighbor is a WALL
 b  b  b  b  `  `                                                                                                                                       
 b  `  a 0b  `  `                                                                                                                                       
 b  `  `  b  b  b                                                                                                                                       
@@ -102,6 +123,14 @@ b  b  b  b  `  `
                                                                                                                                                        
                                                                                                                                                        
                                                                                                                                                        
+[DEBUG] obj at row=3, col=4
+[DEBUG] calling TryPush()
+[DEBUG][TryPush] Called
+[DEBUG][TryPush] neighbor is at (4, 4)
+[DEBUG][TryPush] neighbor is empty, trying TryMove()
+[DEBUG][TryMove] called
+[DEBUG][TryMove] calling SwapObject
+[DEBUG][SwapObject] swapping between (3,4) and (4,4)
 b  b  b  b  `  `                                                                                                                                       
 b  `  a 0b  `  `                                                                                                                                       
 b  `  `  b  b  b                                                                                                                                       
@@ -128,6 +157,11 @@ b  b  b  b  `  `
                                                                                                                                                        
                                                                                                                                                        
                                                                                                                                                        
+[DEBUG] obj at row=4, col=4
+[DEBUG] calling TryPush()
+[DEBUG][TryPush] Called
+[DEBUG][TryPush] neighbor is at (5, 4)
+[DEBUG][TryPush] neighbor is a WALL
 b  b  b  b  `  `                                                                                                                                       
 b  `  a 0b  `  `                                                                                                                                       
 b  `  `  b  b  b                                                                                                                                       

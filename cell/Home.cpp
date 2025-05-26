@@ -83,8 +83,12 @@ char Home::GetIcon() const {
 
 AttrType Home::GetAttr() const {
     AttrType attr = Terminal::Attr::UNDERLINE;
-    if (IsCorrect())
+    if (!(this->obj)) {
         attr |= Terminal::Attr::DIM;
+    }
+    else {
+        attr |= this->obj->GetAttr();
+    }
     return attr;
 }
 

@@ -29,8 +29,43 @@ Map::~Map()
     //////////     TODO     ////////////////////////////////////
     /** Modify destructor if needed.
      */
-
-
+    // std::cerr << "[DEBUG][Map::~Map] Destructor called\n";
+    
+    // // 1. 모든 objects 벡터의 객체들을 삭제
+    // // 주의: Cell에서 delete하면 이중삭제가 될 수 있으므로 여기서만 삭제
+    // for (auto& [objType, objList] : this->objects) {
+    //     std::cerr << "[DEBUG][Map::~Map] Deleting " << objList.size() 
+    //               << " objects of type " << (int)objType << "\n";
+        
+    //     for (CellObjBase* obj : objList) {
+    //         if (obj) {
+    //             // Cell의 obj 포인터를 먼저 nullptr로 설정 (이중삭제 방지)
+    //             if (obj->parent) {
+    //                 obj->parent->ClearObject();  // protected 멤버이므로 직접 접근 가능
+    //             }
+    //             delete obj;
+    //         }
+    //     }
+    //     objList.clear();
+    // }
+    
+    // // 2. 모든 Cell들을 삭제
+    // for (auto& row : this->cells) {
+    //     for (Cell* cell : row) {
+    //         if (cell) {
+    //             std::cerr << "[DEBUG][Map::~Map] Deleting cell at (" 
+    //                       << cell->row << "," << cell->col << ")\n";
+    //             // cell->obj는 이미 위에서 nullptr로 설정됨
+    //             delete cell;
+    //         }
+    //     }
+    // }
+    // this->cells.clear();
+    
+    // // 3. homes 벡터 정리 (이미 위에서 삭제된 포인터들이므로 clear만)
+    // this->homes.clear();
+    
+    // std::cerr << "[DEBUG][Map::~Map] Destructor complete\n";
     //////////   TODO END   ////////////////////////////////////
 }
 
@@ -116,42 +151,67 @@ void Map::Initialize(int rowsize, int colsize, std::istream& ist)
 /// @note You can think of this function as the reverse of Initialize.
 void Map::Serialize(std::ostream& ost) const
 {
-    int rowsize = this->GetRowsize();
-    int colsize = this->GetColsize();
-    ost << rowsize << " " << colsize << "\n";
+    // int rowsize = this->GetRowsize();
+    // int colsize = this->GetColsize();
+    // ost << rowsize << " " << colsize << "\n";
 
-    //////////     TODO     ////////////////////////////////////
-    /** Serialize the current map state.
-     *  Every object except for ghosts should be properly marked at the bottom of the text.
-     *  Note: objects[] does not match the const-qualifier. Instead, use objects.at().
-     */
-    // 1. Map 아이콘 출력
-    // 1. 셀 문자 출력 (맵 출력)
-    for (int r = 0; r < rowsize; ++r) {
-        for (int c = 0; c < colsize; ++c) {
-            ost << this->cells[r][c]->GetIcon();
-        }
-        ost << "\n";
-    }
+    // // 1. 셀 맵 출력
+    // for (int r = 0; r < rowsize; ++r) {
+    //     for (int c = 0; c < colsize; ++c) {
+    //         Cell* cell = this->cells[r][c];
+    //         if (!cell) {
+    //             ost << ' '; // 안전장치
+    //             continue;
+    //         }
+            
+    //         // Home인 경우 숫자 출력, Wall인 경우 #, 일반 Cell인 경우 공백
+    //         if (cell->GetType() == CellType::HOME) {
+    //             Home* home = static_cast<Home*>(cell);
+    //             ost << (char)('0' + home->GetTargetNumber());  // private 멤버이므로 getter 필요
+    //         }
+    //         else if (cell->GetType() == CellType::WALL) {
+    //             ost << '#';
+    //         }
+    //         else {
+    //             ost << ' ';
+    //         }
+    //     }
+    //     ost << "\n";
+    // }
 
-    // 2. 오브젝트 출력 (Ghost 제외)
-    int objCount = 0;
-    for (const auto& [objType, objList] : this->objects) {
-        if (objType == ObjectType::GHOST) continue;
-        objCount += objList.size();
-    }
-    ost << objCount << "\n";
+    // // 2. 객체 정보 출력 (Ghost 제외)
+    // std::vector<std::pair<std::string, CellObjBase*>> objectsToSerialize;
+    
+    // // const 문제 해결을 위해 안전하게 접근
+    // try {
+    //     if (this->objects.count(ObjectType::PLAYER) > 0) {
+    //         const auto& players = this->objects.at(ObjectType::PLAYER);
+    //         for (CellObjBase* obj : players) {
+    //             if (obj && obj->parent) {
+    //                 objectsToSerialize.push_back({"Player", obj});
+    //             }
+    //         }
+    //     }
+        
+    //     if (this->objects.count(ObjectType::BOX) > 0) {
+    //         const auto& boxes = this->objects.at(ObjectType::BOX);
+    //         for (CellObjBase* obj : boxes) {
+    //             if (obj && obj->parent) {
+    //                 objectsToSerialize.push_back({"Box", obj});
+    //             }
+    //         }
+    //     }
+    // } catch (const std::exception& e) {
+    //     std::cerr << "[ERROR][Serialize] Exception accessing objects: " << e.what() << "\n";
+    // }
 
-    for (const auto& [objType, objList] : this->objects) {
-        if (objType == ObjectType::GHOST) continue;
+    // ost << objectsToSerialize.size() << "\n";
 
-        for (CellObjBase* obj : objList) {
-            char icon = obj->GetIcon();
-            int r = obj->parent->row;
-            int c = obj->parent->col;
-            ost << icon << " " << r << " " << c << "\n";
-        }
-    }
+    // for (const auto& [typeStr, obj] : objectsToSerialize) {
+    //     char itemIcon = obj->GetItem() ? obj->GetItem()->GetIcon() : '0';
+    //     ost << typeStr << " " << itemIcon << " " 
+    //         << obj->parent->row << " " << obj->parent->col << "\n";
+    // }
 
     //////////   TODO END   ////////////////////////////////////
 }

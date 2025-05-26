@@ -17,6 +17,8 @@ public:
     AttrType GetAttr() const override;
     ColorPair GetColorPair() const override;
     virtual HomeCheckResult Check() const;
+    
+    int GetTargetNumber() const { return targetNumber; }
 
 
 };

@@ -32,18 +32,19 @@ bool CellObjBase::TryMove(Direction dir)
      *     swap between the neighbor and return true
      *  5. If any one of 2 to 4 is false, then return false
      */
-    Cell* current = this->parent;
-    Cell* neighbor = current->GetNeighbor(dir);
+    // Cell* current = this->parent;
+    Cell* neighbor = this->parent->GetNeighbor(dir);
 
     // 경계 또는 벽이면 이동 불가
-    if (neighbor == nullptr || neighbor->GetType() == CellType::WALL) return false;
+    if (this->parent->GetNeighbor(dir) == nullptr || this->parent->GetNeighbor(dir)->GetType() == CellType::WALL) return false;
 
     // 이미 객체가 있다면 이동 불가
-    if (neighbor->GetObject() != nullptr) return false;
+    if (this->parent->GetNeighbor(dir)->GetObject() != nullptr) return false;
 
     // 이동 처리
-    current->RemoveObject();
-    neighbor->InitObject(this);
+    // current->RemoveObject();
+    // neighbor->InitObject(this);
+    this->parent->SwapObject(this->parent->GetNeighbor(dir));
     return true;
 
     //////////   TODO END   ////////////////////////////////////

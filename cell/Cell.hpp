@@ -36,6 +36,9 @@ public:
     virtual AttrType GetAttr() const;
     virtual ColorPair GetColorPair() const;
     virtual char GetIcon() const;
+    void ClearObject() {
+        this->obj = nullptr;
+    }
 };
 
 #endif  // CELL_CELL_HPP_INCLUDED

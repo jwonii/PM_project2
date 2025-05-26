@@ -218,47 +218,46 @@ void Game::Move(Direction dir)
      */
 
     //3
-    // 1. Save current map state to undo stack
     Save();
-
-    // 2. Remove every ghost
-
-    // this->map->RemoveGhosts();
-
-    // 3. Sort players before movement
-    auto& players = this->map->objects[ObjectType::PLAYER];
-
-    std::sort(players.begin(), players.end(), [dir](CellObjBase* a, CellObjBase* b) {
-        int ar = a->parent->row, ac = a->parent->col;
-        int br = b->parent->row, bc = b->parent->col;
-
-        switch (dir) {
-            case Direction::UP:
-                return ar < br;  // 위에 있는 플레이어 먼저
-            case Direction::DOWN:
-                return ar > br;  // 아래에 있는 플레이어 먼저
-            case Direction::LEFT:
-                return ac < bc;  // 왼쪽에 있는 플레이어 먼저
-            case Direction::RIGHT:
-                return ac > bc;  // 오른쪽에 있는 플레이어 먼저
-            default:
-                return false;
+    
+    // 플레이어 리스트 복사 (원본 수정 시 안전)
+    // auto playersRef = this->map->objects[ObjectType::PLAYER];
+    // std::vector<Player*> players;
+    
+    // for (CellObjBase* obj : playersRef) {
+    //     Player* player = dynamic_cast<Player*>(obj);
+    //     if (player && player->parent) {
+    //         players.push_back(player);
+    //     }
+    // }
+    
+    // 정렬
+    // std::sort(players.begin(), players.end(), [dir](Player* a, Player* b) {
+    //     if (!a || !a->parent || !b || !b->parent) return false;
+        
+    //     int ar = a->parent->row, ac = a->parent->col;
+    //     int br = b->parent->row, bc = b->parent->col;
+        
+    //     switch (dir) {
+    //         case Direction::UP: return ar < br;
+    //         case Direction::DOWN: return ar > br;
+    //         case Direction::LEFT: return ac < bc;
+    //         case Direction::RIGHT: return ac > bc;
+    //     }
+    //     return false;
+    // });
+    
+    // 이동 실행
+    for (auto player : this->map->objects.at(ObjectType::PLAYER)) {
+        if (player && player->parent) {
+            if(!(((Player*) player)->TryMove(dir))) {
+                ((Player*) player)->TryPush(dir);
+                ((Player*) player)->TryMove(dir);
+            }
         }
-    });
 
-    // 4. Move every player in order
-    for (CellObjBase* obj : players) {
-        Player* player = dynamic_cast<Player*>(obj);
-        if (player) {
-            player->TryPush(dir);
-        }
     }
-
-    // 5. Spawn ghosts
-
-    // this->map->SpawnGhosts();
-
-    // 6. Check clear condition
+    
     if (this->map->IsCleared()) {
         this->gameState = GameState::CLEARED;
     }
