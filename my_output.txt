@@ -1,10 +1,10 @@
-b #`  ` 0b #`  `                                                                                                                                       
-b #`  `  b #b #b #                                                                                                                                     
-b #` 0`  `  `  b #                                                                                                                                     
-b #`  `  `  `  b #                                                                                                                                     
-b #`  `  b #b #b #                                                                                                                                     
-b #b #b #b #`  `                                                                                                                                       
-` 3`  b #b #`  `                                                                                                                                       
+b  b  b  b  `  `                                                                                                                                       
+b  `  a 0b  `  `                                                                                                                                       
+b  `  `  b  b  b                                                                                                                                       
+b  eo0`@ `  `  b                                                                                                                                       
+b  `  `  ` 0`  b                                                                                                                                       
+b  `  `  b  b  b                                                                                                                                       
+b  b  b  b  `  `                                                                                                                                       
                                                                                                                                                        
                                                                                                                                                        
                                                                                                                                                        
@@ -24,13 +24,13 @@ b #b #b #b #`  `
                                                                                                                                                        
                                                                                                                                                        
                                                                                                                                                        
-b #`  ` 0b #`  `                                                                                                                                       
-b #`  `  b #b #b #                                                                                                                                     
-b #` 0`  `  `  b #                                                                                                                                     
-b #`  `  `  `  b #                                                                                                                                     
-b #`  `  b #b #b #                                                                                                                                     
-b #b #b #b #`  `                                                                                                                                       
-` 3`  b #b #`  `                                                                                                                                       
+b  b  b  b  `  `                                                                                                                                       
+b  `  a 0b  `  `                                                                                                                                       
+b  `  `  b  b  b                                                                                                                                       
+b  eo0`  `@ `  b                                                                                                                                       
+b  `  `  ` 0`  b                                                                                                                                       
+b  `  `  b  b  b                                                                                                                                       
+b  b  b  b  `  `                                                                                                                                       
                                                                                                                                                        
                                                                                                                                                        
                                                                                                                                                        
@@ -50,13 +50,13 @@ b #b #b #b #`  `
                                                                                                                                                        
                                                                                                                                                        
                                                                                                                                                        
-b #`  ` 0b #`  `                                                                                                                                       
-b #`  `  b #b #b #                                                                                                                                     
-b #` 0`  `  `  b #                                                                                                                                     
-b #`  `  `  `  b #                                                                                                                                     
-b #`  `  b #b #b #                                                                                                                                     
-b #b #b #b #`  `                                                                                                                                       
-` 3`  b #b #`  `                                                                                                                                       
+b  b  b  b  `  `                                                                                                                                       
+b  `  a 0b  `  `                                                                                                                                       
+b  `  `  b  b  b                                                                                                                                       
+b  eo0`  `  `@ b                                                                                                                                       
+b  `  `  ` 0`  b                                                                                                                                       
+b  `  `  b  b  b                                                                                                                                       
+b  b  b  b  `  `                                                                                                                                       
                                                                                                                                                        
                                                                                                                                                        
                                                                                                                                                        
@@ -76,13 +76,13 @@ b #b #b #b #`  `
                                                                                                                                                        
                                                                                                                                                        
                                                                                                                                                        
-b #`  ` 0b #`  `                                                                                                                                       
-b #`  `  b #b #b #                                                                                                                                     
-b #` 0`  `  `  b #                                                                                                                                     
-b #`  `  `  `  b #                                                                                                                                     
-b #`  `  b #b #b #                                                                                                                                     
-b #b #b #b #`  `                                                                                                                                       
-` 3`  b #b #`  `                                                                                                                                       
+b  b  b  b  `  `                                                                                                                                       
+b  `  a 0b  `  `                                                                                                                                       
+b  `  `  b  b  b                                                                                                                                       
+b  eo0`  `  `@ b                                                                                                                                       
+b  `  `  ` 0`  b                                                                                                                                       
+b  `  `  b  b  b                                                                                                                                       
+b  b  b  b  `  `                                                                                                                                       
                                                                                                                                                        
                                                                                                                                                        
                                                                                                                                                        
@@ -102,13 +102,13 @@ b #b #b #b #`  `
                                                                                                                                                        
                                                                                                                                                        
                                                                                                                                                        
-b #`  ` 0b #`  `                                                                                                                                       
-b #`  `  b #b #b #                                                                                                                                     
-b #` 0`  `  `  b #                                                                                                                                     
-b #`  `  `  `  b #                                                                                                                                     
-b #`  `  b #b #b #                                                                                                                                     
-b #b #b #b #`  `                                                                                                                                       
-` 3`  b #b #`  `                                                                                                                                       
+b  b  b  b  `  `                                                                                                                                       
+b  `  a 0b  `  `                                                                                                                                       
+b  `  `  b  b  b                                                                                                                                       
+b  eo0`  `  `  b                                                                                                                                       
+b  `  `  ` 0`@ b                                                                                                                                       
+b  `  `  b  b  b                                                                                                                                       
+b  b  b  b  `  `                                                                                                                                       
                                                                                                                                                        
                                                                                                                                                        
                                                                                                                                                        
@@ -128,13 +128,13 @@ b #b #b #b #`  `
                                                                                                                                                        
                                                                                                                                                        
                                                                                                                                                        
-b #`  ` 0b #`  `                                                                                                                                       
-b #`  `  b #b #b #                                                                                                                                     
-b #` 0`  `  `  b #                                                                                                                                     
-b #`  `  `  `  b #                                                                                                                                     
-b #`  `  b #b #b #                                                                                                                                     
-b #b #b #b #`  `                                                                                                                                       
-` 3`  b #b #`  `                                                                                                                                       
+b  b  b  b  `  `                                                                                                                                       
+b  `  a 0b  `  `                                                                                                                                       
+b  `  `  b  b  b                                                                                                                                       
+b  eo0`  `  `  b                                                                                                                                       
+b  `  `  ` 0`@ b                                                                                                                                       
+b  `  `  b  b  b                                                                                                                                       
+b  b  b  b  `  `                                                                                                                                       
                                                                                                                                                        
                                                                                                                                                        
                                                                                                                                                        
@@ -154,13 +154,13 @@ b #b #b #b #`  `
                                                                                                                                                        
                                                                                                                                                        
                                                                                                                                                        
-b #`  ` 0b #`  `                                                                                                                                       
-b #`  `  b #b #b #                                                                                                                                     
-b #` 0`  `  `  b #                                                                                                                                     
-b #`  `  `  `  b #                                                                                                                                     
-b #`  `  b #b #b #                                                                                                                                     
-b #b #b #b #`  `                                                                                                                                       
-` 3`  b #b #`  `                                                                                                                                       
+b  b  b  b  `  `                                                                                                                                       
+b  `  a 0b  `  `                                                                                                                                       
+b  `  `  b  b  b                                                                                                                                       
+b  eo0`  `  `  b                                                                                                                                       
+b  `  `  ` 0`@ b                                                                                                                                       
+b  `  `  b  b  b                                                                                                                                       
+b  b  b  b  `  `                                                                                                                                       
                                                                                                                                                        
                                                                                                                                                        
                                                                                                                                                        
@@ -180,13 +180,13 @@ Wanna quit?
   q: quit                                                                                                                                              
   z: resume                                                                                                                                            
                                                                                                                                                        
-b #`  ` 0b #`  `                                                                                                                                       
-b #`  `  b #b #b #                                                                                                                                     
-b #` 0`  `  `  b #                                                                                                                                     
-b #`  `  `  `  b #                                                                                                                                     
-b #`  `  b #b #b #                                                                                                                                     
-b #b #b #b #`  `                                                                                                                                       
-` 3`  b #b #`  `                                                                                                                                       
+b  b  b  b  `  `                                                                                                                                       
+b  `  a 0b  `  `                                                                                                                                       
+b  `  `  b  b  b                                                                                                                                       
+b  eo0`  `  `  b                                                                                                                                       
+b  `  `  ` 0`@ b                                                                                                                                       
+b  `  `  b  b  b                                                                                                                                       
+b  b  b  b  `  `                                                                                                                                       
                                                                                                                                                        
                                                                                                                                                        
                                                                                                                                                        
@@ -205,160 +205,4 @@ b #b #b #b #`  `
                                                                                                                                                        
                                                                                                                                                        
                                                                                                                                                        
-                                                                                                                                                       
-b #`  ` 0b #`  `                                                                                                                                       
-b #`  `  b #b #b #                                                                                                                                     
-b #` 0`  `  `  b #                                                                                                                                     
-b #`  `  `  `  b #                                                                                                                                     
-b #`  `  b #b #b #                                                                                                                                     
-b #b #b #b #`  `                                                                                                                                       
-` 3`  b #b #`  `                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-b #`  ` 0b #`  `                                                                                                                                       
-b #`  `  b #b #b #                                                                                                                                     
-b #` 0`  `  `  b #                                                                                                                                     
-b #`  `  `  `  b #                                                                                                                                     
-b #`  `  b #b #b #                                                                                                                                     
-b #b #b #b #`  `                                                                                                                                       
-` 3`  b #b #`  `                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-b #`  ` 0b #`  `                                                                                                                                       
-b #`  `  b #b #b #                                                                                                                                     
-b #` 0`  `  `  b #                                                                                                                                     
-b #`  `  `  `  b #                                                                                                                                     
-b #`  `  b #b #b #                                                                                                                                     
-b #b #b #b #`  `                                                                                                                                       
-` 3`  b #b #`  `                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-b #`  ` 0b #`  `                                                                                                                                       
-b #`  `  b #b #b #                                                                                                                                     
-b #` 0`  `  `  b #                                                                                                                                     
-b #`  `  `  `  b #                                                                                                                                     
-b #`  `  b #b #b #                                                                                                                                     
-b #b #b #b #`  `                                                                                                                                       
-` 3`  b #b #`  `                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-b #`  ` 0b #`  `                                                                                                                                       
-b #`  `  b #b #b #                                                                                                                                     
-b #` 0`  `  `  b #                                                                                                                                     
-b #`  `  `  `  b #                                                                                                                                     
-b #`  `  b #b #b #                                                                                                                                     
-b #b #b #b #`  `                                                                                                                                       
-` 3`  b #b #`  `                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-b #`  ` 0b #`  `                                                                                                                                       
-b #`  `  b #b #b #                                                                                                                                     
-b #` 0`  `  `  b #                                                                                                                                     
-b #`  `  `  `  b #                                                                                                                                     
-b #`  `  b #b #b #                                                                                                                                     
-b #b #b #b #`  `                                                                                                                                       
-` 3`  b #b #`  `                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-                                                                                                                                                       
-Wanna quit?                                                                                                                                            
-  q: quit                                                                                                                                              
-  z: resume                                                                                                                                            
                                                                                                                                                        

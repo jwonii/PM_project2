@@ -7,6 +7,18 @@ Player::Player(Cell* cell) : CellObjBase(cell)
 {
 }
 
+bool Player::TryMove(Direction dir)
+{
+    Cell* neighbor = this->parent->GetNeighbor(dir);
+    if (!neighbor || neighbor->GetType() == CellType::WALL) return false;
+
+    if (neighbor->GetObject() != nullptr) return false;
+
+    this->parent->SwapObject(neighbor);
+    return true;
+}
+
+
 bool Player::TryPush(Direction dir)
 {
     //////////     TODO     ////////////////////////////////////

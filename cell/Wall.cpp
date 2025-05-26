@@ -20,6 +20,6 @@ AttrType Wall::GetAttr() const
 
 char Wall::GetIcon() const
 {
-    return '#';
+    return ' ';
 }
 //////////   TODO END   ////////////////////////////////////

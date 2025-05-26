@@ -78,15 +78,6 @@ void CellObjBase::InitItem(char itemIcon)
         Map* map = this->parent->parent;
         map->equals.push_back(equal);
     }
-    else if (itemIcon == 'a') {
-        this->item = new Number(this, 1);
-    } 
-    else if (itemIcon == 'o') {
-        this->item = new Number(this, 0);
-    } 
-    else if (itemIcon == 'e') {
-        this->item = new Number(this, 3);
-    } 
     else if (itemIcon == '@') {
         this->item = nullptr;  // empty player
     } 

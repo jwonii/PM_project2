@@ -13,6 +13,8 @@
 
 #include <algorithm>
 
+#include <iostream>
+
 
 Map::Map(Game* game) : parent(game), initialized(false)
 {
@@ -57,7 +59,6 @@ void Map::Initialize(int rowsize, int colsize, std::istream& ist)
      *    - if home cell, add it to this->homes
      *  2. Initialize each object and its item.
      */
-    std::getline(ist, line);
     // 1. 셀 구성
     for (int r = 0; r < rowsize; ++r) {
         std::getline(ist, line);
@@ -81,10 +82,10 @@ void Map::Initialize(int rowsize, int colsize, std::istream& ist)
         }
     }
 
-    // 2. 오브젝트 파싱
+    // 2. 오브젝트 정보 파싱
     int numObjects;
     ist >> numObjects;
-    ist.ignore();  // '\n' 무시
+    ist.ignore();  // consume newline
 
     for (int i = 0; i < numObjects; ++i) {
         std::getline(ist, line);
@@ -92,21 +93,21 @@ void Map::Initialize(int rowsize, int colsize, std::istream& ist)
 
         std::string objTypeStr;
         char itemChar;
-        int col, row;
+        int row, col;
+        iss >> objTypeStr >> itemChar >> row >> col;
 
-        iss >> objTypeStr >> itemChar >> col >> row;
 
         ObjectType objType = str2objType(objTypeStr);
         Cell* cell = this->cells[row][col];
-
-        // 오브젝트 생성 및 아이템 생성
         cell->InitObject(objType);
+
         CellObjBase* obj = cell->GetObject();
         if (obj) obj->InitItem(itemChar);
     }
 
     this->initialized = true;
 }
+
 
 
 /// @brief Serialize the current map state.

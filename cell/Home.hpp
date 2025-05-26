@@ -14,6 +14,11 @@ public:
 
     bool IsCorrect() const;
     char GetIcon() const override;
+    AttrType GetAttr() const override;
+    ColorPair GetColorPair() const override;
+    virtual HomeCheckResult Check() const;
+
+
 };
 
 //////////   TODO END   ////////////////////////////////////

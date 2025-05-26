@@ -171,10 +171,20 @@ void Terminal::Refresh()
     }
 }
 
+// char Terminal::GetCh()
+// {
+//     char ch;
+//     std::cin >> ch;
+//     return ch;
+// }
+
 char Terminal::GetCh()
 {
     char ch;
-    std::cin >> ch;
+    if (!(std::cin >> ch)) {
+        // 입력이 더 이상 없는 경우: q를 누른 것으로 간주
+        return 'q'; // 또는 return 'Q';
+    }
     return ch;
 }
 

@@ -49,10 +49,11 @@ void Cell::InitObject(ObjectType objType)
             break;
     }
 
-    if (this->obj != nullptr)
-    {
-        this->parent->objects[objType].push_back(this->obj);
+    if (this->obj != nullptr) {
+        ObjectType actualType = this->obj->GetType();  
+        this->parent->objects[actualType].push_back(this->obj);
     }
+    
 
     //////////   TODO END   ////////////////////////////////////
 }

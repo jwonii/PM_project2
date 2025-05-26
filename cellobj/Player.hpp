@@ -10,6 +10,9 @@ public:
     Player(Cell* cell);
 
     bool TryPush(Direction dir);
+    bool TryMove(Direction dir);
+
+
 
     //////////     TODO     ////////////////////////////////////
     /** Override virtual functions from CellObjBase.

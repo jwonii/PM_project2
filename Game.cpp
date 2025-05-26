@@ -153,7 +153,8 @@ void Game::Load(std::string serializedMap)
     this->map->Initialize(rowsize, colsize, iss);
 
     // make ghosts
-    this->map->SpawnGhosts();
+    // this->map->SpawnGhosts();
+
     if (this->map->IsCleared())
         this->gameState = GameState::CLEARED;
 }
@@ -217,21 +218,50 @@ void Game::Move(Direction dir)
      */
 
     //3
-    Save();  // for Undo
-    this->map->RemoveGhosts();
+    // 1. Save current map state to undo stack
+    Save();
 
-    for (auto* obj : map->objects[ObjectType::PLAYER]) {
-        auto* player = dynamic_cast<Player*>(obj);
-        if (player) player->TryPush(dir);
+    // 2. Remove every ghost
+
+    // this->map->RemoveGhosts();
+
+    // 3. Sort players before movement
+    auto& players = this->map->objects[ObjectType::PLAYER];
+
+    std::sort(players.begin(), players.end(), [dir](CellObjBase* a, CellObjBase* b) {
+        int ar = a->parent->row, ac = a->parent->col;
+        int br = b->parent->row, bc = b->parent->col;
+
+        switch (dir) {
+            case Direction::UP:
+                return ar < br;  // 위에 있는 플레이어 먼저
+            case Direction::DOWN:
+                return ar > br;  // 아래에 있는 플레이어 먼저
+            case Direction::LEFT:
+                return ac < bc;  // 왼쪽에 있는 플레이어 먼저
+            case Direction::RIGHT:
+                return ac > bc;  // 오른쪽에 있는 플레이어 먼저
+            default:
+                return false;
+        }
+    });
+
+    // 4. Move every player in order
+    for (CellObjBase* obj : players) {
+        Player* player = dynamic_cast<Player*>(obj);
+        if (player) {
+            player->TryPush(dir);
+        }
     }
 
-    this->map->SpawnGhosts();
+    // 5. Spawn ghosts
 
+    // this->map->SpawnGhosts();
+
+    // 6. Check clear condition
     if (this->map->IsCleared()) {
         this->gameState = GameState::CLEARED;
     }
-
-
 
     //////////   TODO END   ////////////////////////////////////
 }
@@ -247,7 +277,10 @@ void Game::Undo()
      *  2. Pop the undo stack and retrieve previous map state.
      *  3. Load the map.
      */
-
+    if (undoStack.empty()) return;
+    std::string prev = undoStack.top();
+    undoStack.pop();
+    Load(prev);
 
     //////////   TODO END   ////////////////////////////////////
 }
