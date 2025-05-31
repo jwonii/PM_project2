@@ -21,15 +21,15 @@ AttrType Wall::GetAttr() const {
 }
 
 char Wall::GetIcon() const {
-    return ' ';
+    if (this->obj) {
+        return this->obj->GetIcon();
+    }
+    else {
+        return ' ';
+    }
 }
 
 ColorPair Wall::GetColorPair() const {
-    if (this->obj && this->obj->GetType() == ObjectType::PLAYER) {
-        return ColorPair::PLAYER_NORMAL;
-    }
-    else {
-        return ColorPair::NORMAL;
-    }
+    return this->obj && this->obj->GetType() == ObjectType::PLAYER ? ColorPair::PLAYER_NORMAL : ColorPair::NORMAL;
 }
 //////////   TODO END   ////////////////////////////////////
