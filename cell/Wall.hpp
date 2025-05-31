@@ -28,6 +28,7 @@ public:
     CellType GetType() const override;
     AttrType GetAttr() const override;
     char GetIcon() const override;
+    ColorPair GetColorPair() const override;
 
     //////////   TODO END   ////////////////////////////////////
 };
