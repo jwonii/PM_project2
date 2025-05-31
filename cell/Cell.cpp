@@ -32,26 +32,6 @@ void Cell::InitObject(ObjectType objType)
      *  2. Check objType and make corresponding object.
      *  3. push_back the object to the corresponding map->objects[].
      */
-    // if (this->obj != nullptr) delete this->obj;
-
-    // if (this->obj != nullptr) {
-    //     ObjectType prevType = this->obj->GetType();
-    //     CellObjBase* objToDelete = this->obj;
-        
-    //     // 먼저 this->obj를 nullptr로 설정 (재귀 호출 방지)
-    //     this->obj = nullptr;
-        
-    //     // 벡터에서 제거
-    //     auto& vec = this->parent->objects[prevType];
-    //     auto it = std::find(vec.begin(), vec.end(), objToDelete);
-    //     if (it != vec.end()) {
-    //         vec.erase(it);
-    //     }
-        
-    //     // 메모리 해제
-    //     delete objToDelete;
-    // }
-
     // 새 객체 생성
     delete this->obj;
 
@@ -70,8 +50,6 @@ void Cell::InitObject(ObjectType objType)
             this->obj = nullptr;
             return; // 빈 셀인 경우 벡터에 추가하지 않음
     }
-
-
     this->parent->objects[objType].push_back(this->obj);
 
     
@@ -97,20 +75,7 @@ void Cell::SwapObject(Cell* other)
     if (this->obj) this->obj->parent = other;
     if (other->obj) other->obj->parent = this;
     std::swap(this->obj, other->obj);
-//     if (!other || this == other) return;
-    
-//     // 메모리 유효성 검사 추가
-//     if (!this->parent || !other->parent) {
-//         std::cerr << "[ERROR] Cell has no parent Map\n";
-//         return;
-//     }
-    
-//     // 실제 swap
-//     std::swap(this->obj, other->obj);
-    
-//     // parent 포인터 업데이트
-//     if (this->obj) this->obj->parent = this;
-//     if (other->obj) other->obj->parent = other;
+
 }
     //////////   TODO END   ////////////////////////////////////
 

@@ -15,7 +15,11 @@ CellType Wall::GetType() const
 
 AttrType Wall::GetAttr() const
 {
-    return Terminal::Attr::REVERSE;
+    AttrType attr = Terminal::Attr::REVERSE;
+    if (this->obj) {
+        attr |= this->obj->GetAttr();
+    }
+    return attr;
 }
 
 char Wall::GetIcon() const

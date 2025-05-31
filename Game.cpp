@@ -220,33 +220,6 @@ void Game::Move(Direction dir)
     //3
     Save();
     
-    // 플레이어 리스트 복사 (원본 수정 시 안전)
-    // auto playersRef = this->map->objects[ObjectType::PLAYER];
-    // std::vector<Player*> players;
-    
-    // for (CellObjBase* obj : playersRef) {
-    //     Player* player = dynamic_cast<Player*>(obj);
-    //     if (player && player->parent) {
-    //         players.push_back(player);
-    //     }
-    // }
-    
-    // 정렬
-    // std::sort(players.begin(), players.end(), [dir](Player* a, Player* b) {
-    //     if (!a || !a->parent || !b || !b->parent) return false;
-        
-    //     int ar = a->parent->row, ac = a->parent->col;
-    //     int br = b->parent->row, bc = b->parent->col;
-        
-    //     switch (dir) {
-    //         case Direction::UP: return ar < br;
-    //         case Direction::DOWN: return ar > br;
-    //         case Direction::LEFT: return ac < bc;
-    //         case Direction::RIGHT: return ac > bc;
-    //     }
-    //     return false;
-    // });
-    
     // 이동 실행
     for (auto player : this->map->objects.at(ObjectType::PLAYER)) {
         if (player && player->parent) {

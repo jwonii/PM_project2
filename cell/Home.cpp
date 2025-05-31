@@ -6,51 +6,6 @@
 #include "../item/ItemBase.hpp"
 #include "../item/Number.hpp"
 
-// Home::Home(Map* parent, int row, int col, int targetNumber)
-//     : Cell(parent, row, col)
-// {
-//     this->targetNumber = targetNumber;
-// }
-
-// bool Home::IsCorrect() const {
-//     if (this->obj == nullptr) return false;
-
-//     ItemBase* item = this->obj->GetItem();
-//     if (item == nullptr) return false;
-
-//     if (item->GetType() != ItemType::NUMBER) return false;
-
-//     Number* number = static_cast<Number*>(item);
-//     return number->GetValue() == this->targetNumber;
-// }
-
-// char Home::GetIcon() const {
-//     if (this->obj != nullptr) return this->obj->GetIcon();
-//     return '0' + this->targetNumber;
-// }
-
-// AttrType Home::GetAttr() const
-// {
-//     AttrType attr = Terminal::Attr::UNDERLINE;
-//     if (IsCorrect())
-//         attr |= Terminal::Attr::DIM;
-//     return attr;
-// }
-
-
-
-// ColorPair Home::GetColorPair() const {
-//     if (this->obj == nullptr) return ColorPair::NORMAL;
-
-//     bool correct = this->IsCorrect();
-
-//     if (this->obj->GetType() == ObjectType::PLAYER)
-//         return correct ? ColorPair::PLAYER_CORRECT : ColorPair::PLAYER_WRONG;
-//     else
-//         return correct ? ColorPair::CORRECT : ColorPair::WRONG;
-// }
-
-
 // //////////   TODO END   ////////////////////////////////////
 
 Home::Home(Map* parent, int row, int col, int targetNumber)

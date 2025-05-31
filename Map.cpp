@@ -29,43 +29,6 @@ Map::~Map()
     //////////     TODO     ////////////////////////////////////
     /** Modify destructor if needed.
      */
-    // std::cerr << "[DEBUG][Map::~Map] Destructor called\n";
-    
-    // // 1. 모든 objects 벡터의 객체들을 삭제
-    // // 주의: Cell에서 delete하면 이중삭제가 될 수 있으므로 여기서만 삭제
-    // for (auto& [objType, objList] : this->objects) {
-    //     std::cerr << "[DEBUG][Map::~Map] Deleting " << objList.size() 
-    //               << " objects of type " << (int)objType << "\n";
-        
-    //     for (CellObjBase* obj : objList) {
-    //         if (obj) {
-    //             // Cell의 obj 포인터를 먼저 nullptr로 설정 (이중삭제 방지)
-    //             if (obj->parent) {
-    //                 obj->parent->ClearObject();  // protected 멤버이므로 직접 접근 가능
-    //             }
-    //             delete obj;
-    //         }
-    //     }
-    //     objList.clear();
-    // }
-    
-    // // 2. 모든 Cell들을 삭제
-    // for (auto& row : this->cells) {
-    //     for (Cell* cell : row) {
-    //         if (cell) {
-    //             std::cerr << "[DEBUG][Map::~Map] Deleting cell at (" 
-    //                       << cell->row << "," << cell->col << ")\n";
-    //             // cell->obj는 이미 위에서 nullptr로 설정됨
-    //             delete cell;
-    //         }
-    //     }
-    // }
-    // this->cells.clear();
-    
-    // // 3. homes 벡터 정리 (이미 위에서 삭제된 포인터들이므로 clear만)
-    // this->homes.clear();
-    
-    // std::cerr << "[DEBUG][Map::~Map] Destructor complete\n";
     //////////   TODO END   ////////////////////////////////////
 }
 
