@@ -39,6 +39,8 @@ public:
 
     void SpawnGhosts();
     void RemoveGhosts();
+    int calcExpression(string str);
+    int applyOper(int a, int b, char op);
 };
 
 #endif  // MAP_HPP_INCLUDED

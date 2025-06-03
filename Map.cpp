@@ -14,6 +14,7 @@
 #include <algorithm>
 
 #include <iostream>
+#include <string>
 
 
 Map::Map(Game* game) : parent(game), initialized(false)
@@ -219,6 +220,81 @@ bool Map::IsCleared() const
     //////////   TODO END   ////////////////////////////////////
 }
 
+// int applyOper(int a, int b, char op) {
+//     switch (op)
+//     {
+//     case '*':
+//         return a*b;
+//         break;
+//     case '+':
+//         return a+b;
+//         break;
+//     case '-':
+//         return a-b;
+//         break;
+//     }
+// }
+
+// int calcExpression(string str) {
+//     const string ops = "*+-";
+//     vector<int> oper = {-1};
+//     vector<int> num = {};
+//     for (int i = 0; i < str.size(); i++) {
+//         if (ops.find(str[i]) != string::npos) oper.push_back(i);
+//     }
+//     oper.push_back(str.size()-1);
+//     for (int i = 0; i < oper.size()-1; i++) {
+//         int temp = 0;
+//         for (int j = 0; j < oper[i+1]-oper[i]; j++) {
+//             temp += (str[oper[i]+1+j]-48) * pow(10, j);
+//         }
+//         num.push_back(temp);
+//     }
+//     int init = applyOper(num[num.size()-1], num[num.size()-2], str[oper[num.size()-1]]);
+//     for (int i = num.size()-2; i > 0; i--) {
+//         int temp = applyOper(init, num[i-1], str[oper[i]]);
+//         init = temp;
+//     }
+// }
+
+int applyOper(int a, int b, char op) {
+    switch (op) {
+        case '*': return a * b;
+        case '+': return a + b;
+        case '-': return a - b;
+    }
+    return 0; // 혹시
+}
+
+int calcExpression(string str) {
+    const string ops = "*+-";
+    vector<int> opIdx = {-1}; 
+    vector<char> opers;
+    vector<int> nums;
+
+    for (int i = 0; i < str.size(); i++) {
+        if (ops.find(str[i]) != string::npos) {
+            opIdx.push_back(i);
+            opers.push_back(str[i]);
+        }
+    }
+    opIdx.push_back(str.size());
+
+    for (int i = 0; i < opIdx.size() - 1; i++) {
+        int temp = 0;
+        for (int j = 0; j < opIdx[i+1] - opIdx[i] - 1; j++) {
+            temp += (str[opIdx[i] + 1 + j] - '0') * pow(10, j);
+        }
+        nums.push_back(temp);
+    }
+
+    int result = nums[0];
+    for (int i = 0; i < opers.size(); i++) {
+        result = applyOper(result, nums[i + 1], opers[i]);
+    }
+
+    return result;
+}
 
 /// @brief Spawn every ghosts with the correct order.
 void Map::SpawnGhosts()
@@ -227,7 +303,93 @@ void Map::SpawnGhosts()
     /** Sort this->equals to match spawning order.
      *  For every equal, evaluate left/upper expression, get result string, and spawn ghosts.
      */
-
+    sort(this->equals.begin(), this->equals.end(), 
+    [](Equal* a, Equal* b) {
+        int aSum = a->parent->parent->row + a->parent->parent->col;
+        int bSum = b->parent->parent->row + b->parent->parent->col;
+        return aSum < bSum;
+    });
+    for (int i = 0; i < equals.size(); i++) {
+        string left = equals[i]->GetExpression(Direction::LEFT);
+        string up = equals[i]->GetExpression(Direction::UP);
+        bool isleft = true;
+        bool isup = true;
+        bool lefthasconsec = true;
+        bool uphasconsec = true;
+        const string ops = "*+-";
+        if(left[0] == '+' || left[0] == '-' || left[0] == '*') isleft = false;
+        if(up[0] == '+' || up[0] == '-' || up[0] == '*') isup = false;
+        if(left[left.size()-1] == '*') isleft = false;
+        if(up[up.size()-1] == '*') isup = false;
+        for (int i = 0; i < left.size(); ++i) {
+            if (ops.find(left[i]) != string::npos && ops.find(left[i-1]) != string::npos) isleft = false;
+        }
+        for (int i = 0; i < up.size(); ++i) {
+            if (ops.find(up[i]) != string::npos && ops.find(up[i-1]) != string::npos) isup = false;
+        }
+        if (isleft) {
+            string leftCalc = to_string(calcExpression(left));
+            Cell* curCell = equals[i]->parent->parent;
+            for (char c : leftCalc) {
+                Cell* nextCell = curCell->GetNeighbor(Direction::RIGHT);
+                if (!nextCell->GetObject()) {
+                    nextCell->InitObject(ObjectType::GHOST);
+                    nextCell->GetObject()->InitItem(c);
+                    curCell = nextCell;
+                }
+                if (nextCell->GetObject()->GetType() != ObjectType::GHOST) {
+                    curCell = nextCell;
+                    continue;
+                }
+                if (nextCell->GetObject()->GetType() == ObjectType::GHOST) {
+                    if (nextCell->GetObject()->GetIcon() < c) {
+                        auto& vec = this->objects[ObjectType::GHOST];
+                        CellObjBase* target = nextCell->GetObject();
+                        vec.erase(remove(vec.begin(), vec.end(), target), vec.end());
+                        nextCell->RemoveObject();
+                        nextCell->InitObject(ObjectType::GHOST);
+                        nextCell->GetObject()->InitItem(c);
+                        curCell = nextCell;
+                    }
+                    else {
+                        curCell = nextCell;
+                        continue;
+                    }
+                }
+            }
+        }
+        if (isup) {
+            string upCalc = to_string(calcExpression(up));
+            Cell* curCell = equals[i]->parent->parent;
+            for (char c : upCalc) {
+                Cell* nextCell = curCell->GetNeighbor(Direction::DOWN);
+                if (!nextCell->GetObject()) {
+                    nextCell->InitObject(ObjectType::GHOST);
+                    nextCell->GetObject()->InitItem(c);
+                    curCell = nextCell;
+                }
+                if (nextCell->GetObject()->GetType() != ObjectType::GHOST) {
+                    curCell = nextCell;
+                    continue;
+                }
+                if (nextCell->GetObject()->GetType() == ObjectType::GHOST) {
+                    if (nextCell->GetObject()->GetIcon() < c) {
+                        auto& vec = this->objects[ObjectType::GHOST];
+                        CellObjBase* target = nextCell->GetObject();
+                        vec.erase(remove(vec.begin(), vec.end(), target), vec.end());
+                        nextCell->RemoveObject();
+                        nextCell->InitObject(ObjectType::GHOST);
+                        nextCell->GetObject()->InitItem(c);
+                        curCell = nextCell;
+                    }
+                    else {
+                        curCell = nextCell;
+                        continue;
+                    }
+                }
+            }
+        }
+    }
 
     //////////   TODO END   ////////////////////////////////////
 }

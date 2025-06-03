@@ -57,11 +57,11 @@ void Cell::InitObject(ObjectType objType)
     //////////   TODO END   ////////////////////////////////////
 }
 
-void Cell::InitObject(CellObjBase* obj)
-{
-    this->obj = obj;
-    obj->parent = this;
-}
+// void Cell::InitObject(CellObjBase* obj)
+// {
+//     this->obj = obj;
+//     obj->parent = this;
+// }
 
 void Cell::SwapObject(Cell* other)
 {
