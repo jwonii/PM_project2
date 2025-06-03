@@ -5,6 +5,8 @@
 #define ITEM_EQUAL_HPP_INCLUDED
 
 #include "item/ItemBase.hpp"
+#include <string>
+using namespace std;
 
 class Equal : public ItemBase
 {
@@ -13,6 +15,7 @@ public:
 
     ItemType GetType() const override;
     char GetIcon() const override;
+    string GetExpression(enum Direction dir);
     
 };
 
