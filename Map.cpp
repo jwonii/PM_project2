@@ -401,7 +401,12 @@ void Map::RemoveGhosts()
     //////////     TODO     ////////////////////////////////////
     /** Remove every ghosts and clear this->objects[GHOST].
      */
-
+    for (CellObjBase* c : this->objects[ObjectType::GHOST]) {
+        if (c && c->parent) {
+            c->parent->RemoveObject();
+        }
+    }
+    this->objects.at(ObjectType::GHOST).clear();
 
     //////////   TODO END   ////////////////////////////////////    
 }
