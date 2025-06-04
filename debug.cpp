@@ -92,3 +92,65 @@ int main() {
     cout << calcExpression(input) << endl;  // 결과: 35
     return 0;
 }
+
+
+
+//Serialize scrap
+
+    // // 1. 셀 맵 출력
+    // for (int r = 0; r < rowsize; ++r) {
+    //     for (int c = 0; c < colsize; ++c) {
+    //         Cell* cell = this->cells[r][c];
+    //         if (!cell) {
+    //             ost << ' '; // 안전장치
+    //             continue;
+    //         }
+            
+    //         // Home인 경우 숫자 출력, Wall인 경우 #, 일반 Cell인 경우 공백
+    //         if (cell->GetType() == CellType::HOME) {
+    //             Home* home = static_cast<Home*>(cell);
+    //             ost << (char)('0' + home->GetTargetNumber());  // private 멤버이므로 getter 필요
+    //         }
+    //         else if (cell->GetType() == CellType::WALL) {
+    //             ost << '#';
+    //         }
+    //         else {
+    //             ost << ' ';
+    //         }
+    //     }
+    //     ost << "\n";
+    // }
+
+    // // 2. 객체 정보 출력 (Ghost 제외)
+    // std::vector<std::pair<std::string, CellObjBase*>> objectsToSerialize;
+    
+    // // const 문제 해결을 위해 안전하게 접근
+    // try {
+    //     if (this->objects.count(ObjectType::PLAYER) > 0) {
+    //         const auto& players = this->objects.at(ObjectType::PLAYER);
+    //         for (CellObjBase* obj : players) {
+    //             if (obj && obj->parent) {
+    //                 objectsToSerialize.push_back({"Player", obj});
+    //             }
+    //         }
+    //     }
+        
+    //     if (this->objects.count(ObjectType::BOX) > 0) {
+    //         const auto& boxes = this->objects.at(ObjectType::BOX);
+    //         for (CellObjBase* obj : boxes) {
+    //             if (obj && obj->parent) {
+    //                 objectsToSerialize.push_back({"Box", obj});
+    //             }
+    //         }
+    //     }
+    // } catch (const std::exception& e) {
+    //     std::cerr << "[ERROR][Serialize] Exception accessing objects: " << e.what() << "\n";
+    // }
+
+    // ost << objectsToSerialize.size() << "\n";
+
+    // for (const auto& [typeStr, obj] : objectsToSerialize) {
+    //     char itemIcon = obj->GetItem() ? obj->GetItem()->GetIcon() : '0';
+    //     ost << typeStr << " " << itemIcon << " " 
+    //         << obj->parent->row << " " << obj->parent->col << "\n";
+    // }

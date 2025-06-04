@@ -62,3 +62,7 @@ ColorPair Home::GetColorPair() const {
                 : ColorPair::WRONG;
     }
 }
+
+CellType Home::GetType() const {
+    return CellType::HOME;
+}

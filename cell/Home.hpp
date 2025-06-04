@@ -20,6 +20,8 @@ public:
     
     int GetTargetNumber() const { return targetNumber; }
 
+    CellType GetType() const override;
+
 
 };
 

@@ -31,7 +31,7 @@ public:
     virtual ObjectType GetType() const override { return ObjectType::PLAYER; }
     virtual AttrType GetAttr() const override { return Terminal::Attr::NORMAL; }
     virtual char GetIcon() const override {
-        return this->item ? this->item->GetIcon() : ' ';
+        return this->item ? this->item->GetIcon() : '@';
     }    
 
     //////////   TODO END   ////////////////////////////////////
