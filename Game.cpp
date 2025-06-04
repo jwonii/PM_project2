@@ -217,23 +217,53 @@ void Game::Move(Direction dir)
      *  5. Check if the game’s clear condition is met, and change the game state.
      */
 
-    //3
-    Save();
+    Save(); // 1.
+    this->map->RemoveGhosts(); // 2.
     
     // 이동 실행
-    for (auto player : this->map->objects.at(ObjectType::PLAYER)) {
+    const vector<CellObjBase*>& players = this->map->objects.at(ObjectType::PLAYER);
+    vector<CellObjBase*> ordPlayers = players;
+    switch (dir)
+    {
+    case Direction::UP:
+        sort(ordPlayers.begin(), ordPlayers.end(), [](CellObjBase* a, CellObjBase* b) {
+            return a->parent->row < b->parent->row;
+        });
+        break;
+    case Direction::DOWN:
+        sort(ordPlayers.begin(), ordPlayers.end(), [](CellObjBase* a, CellObjBase* b) {
+            return a->parent->row > b->parent->row;
+        });
+        break;
+    case Direction::RIGHT:
+        sort(ordPlayers.begin(), ordPlayers.end(), [](CellObjBase* a, CellObjBase* b) {
+            return a->parent->col > b->parent->col;
+        });
+        break;
+    case Direction::LEFT:
+        sort(ordPlayers.begin(), ordPlayers.end(), [](CellObjBase* a, CellObjBase* b) {
+            return a->parent->col < b->parent->col;
+        });
+        break;
+    default:
+        break;
+    }
+        for (auto player : ordPlayers) {
         if (player && player->parent) {
             if(!(((Player*) player)->TryMove(dir))) {
                 ((Player*) player)->TryPush(dir);
                 ((Player*) player)->TryMove(dir);
             }
         }
-
     }
+    // 3.
+
+    this->map->SpawnGhosts(); // 4.
+
     
     if (this->map->IsCleared()) {
         this->gameState = GameState::CLEARED;
-    }
+    } // 5.
 
     //////////   TODO END   ////////////////////////////////////
 }

@@ -377,6 +377,7 @@ void Map::RemoveGhosts()
         if (c && c->parent) {
             c->parent->RemoveObject();
         }
+        delete c;
     }
     this->objects.at(ObjectType::GHOST).clear();
 
