@@ -125,6 +125,7 @@ void Map::Serialize(std::ostream& ost) const
             if (!cell) continue;
             if (cell->GetType() == CellType::HOME) {
                 ost << dynamic_cast<Home*>(cell)->GetTargetNumber();
+                // ost << cell->GetIcon();
             }
             if (cell->GetType() == CellType::WALL) {
                 ost << '#';
@@ -145,12 +146,25 @@ void Map::Serialize(std::ostream& ost) const
     }
     for (int i = 0; i < numPlayer; i++) {
         CellObjBase* that = this->objects.at(ObjectType::PLAYER)[i];
-        ost << "Player" << ' ' << that->GetIcon() << ' ' << that->parent->row << ' ' << that->parent->col << "\n";
+        ost << "Player" << ' ' << '@' << ' ' << that->parent->row << ' ' << that->parent->col << "\n";
     }
 
 
     //////////   TODO END   ////////////////////////////////////
 }
+        // if (that->GetItem()) {
+        //     ost << "Player" << ' ' << that->GetItem()->GetIcon() << ' ' << that->parent->row << ' ' << that->parent->col << "\n";
+        // }
+        // else {
+        //     ost << "Player" << ' ' << that->GetIcon() << ' ' << that->parent->row << ' ' << that->parent->col << "\n";
+        // }
+
+                // if (that->GetItem()) {
+        //     ost << "Box" << ' ' << that->GetItem()->GetIcon() << ' ' << that->parent->row << ' ' << that->parent->col << "\n";
+        // }
+        // else {
+        //     ost << "Box" << ' ' << that->GetIcon() << ' ' << that->parent->row << ' ' << that->parent->col << "\n";
+        // }
 
 
 /// @brief Print the entire map.
