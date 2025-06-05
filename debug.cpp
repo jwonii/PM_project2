@@ -40,14 +40,26 @@ int calcExpression(string str) {
         nums.push_back(temp);
     }
 
-    // 왼쪽부터 순서대로 계산
-    int result = nums[0];
-    for (int i = 0; i < opers.size(); i++) {
-        result = applyOper(result, nums[i + 1], opers[i]);
+    // 오른쪽부터 순서대로 계산
+    int result = nums[opers.size()];
+    for (int i = opers.size()-1; i >= 0; i--) {
+        result = applyOper(result, nums[i], opers[i]);
     }
 
     return result;
 }
+
+// int main() {
+//     string input = "320*3-2-";  
+//     cout << calcExpression(input) << endl; 
+//     return 0;
+// }
+
+
+
+
+
+
 // int applyOper(int a, int b, char op) {
 //     switch (op)
 //     {
@@ -86,12 +98,6 @@ int calcExpression(string str) {
 //     }
 //     return init;
 // }
-
-int main() {
-    string input = "*5";  // 실제 의도: "3+32*1"
-    cout << calcExpression(input) << endl;  // 결과: 35
-    return 0;
-}
 
 
 

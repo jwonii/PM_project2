@@ -153,7 +153,7 @@ void Game::Load(std::string serializedMap)
     this->map->Initialize(rowsize, colsize, iss);
 
     // make ghosts
-    // this->map->SpawnGhosts();
+    this->map->SpawnGhosts();
 
     if (this->map->IsCleared())
         this->gameState = GameState::CLEARED;

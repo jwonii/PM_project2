@@ -124,7 +124,7 @@ void Map::Serialize(std::ostream& ost) const
             Cell* cell = this->cells[r][c];
             if (!cell) continue;
             if (cell->GetType() == CellType::HOME) {
-                ost << cell->GetIcon();
+                ost << dynamic_cast<Home*>(cell)->GetTargetNumber();
             }
             if (cell->GetType() == CellType::WALL) {
                 ost << '#';
@@ -229,16 +229,15 @@ bool Map::IsCleared() const
 //     }
 // }
 
-int applyOper(int a, int b, char op) {
+int Map::applyOper(int a, int b, char op) {
     switch (op) {
         case '*': return a * b;
         case '+': return a + b;
         case '-': return a - b;
     }
-    return 0; // 혹시
 }
 
-int calcExpression(string str) {
+int Map::calcExpression(string str) {
     const string ops = "*+-";
     vector<int> opIdx = {-1}; 
     vector<char> opers;
@@ -260,9 +259,9 @@ int calcExpression(string str) {
         nums.push_back(temp);
     }
 
-    int result = nums[0];
-    for (int i = 0; i < opers.size(); i++) {
-        result = applyOper(result, nums[i + 1], opers[i]);
+    int result = nums[opers.size()];
+    for (int i = opers.size()-1; i >= 0; i--) {
+        result = applyOper(result, nums[i], opers[i]);
     }
 
     return result;
@@ -289,14 +288,16 @@ void Map::SpawnGhosts()
         bool lefthasconsec = true;
         bool uphasconsec = true;
         const string ops = "*+-";
+        if (left == "") isleft = false;
+        if (up == "") isup = false;
         if(left[0] == '+' || left[0] == '-' || left[0] == '*') isleft = false;
         if(up[0] == '+' || up[0] == '-' || up[0] == '*') isup = false;
-        if(left[left.size()-1] == '*') isleft = false;
-        if(up[up.size()-1] == '*') isup = false;
-        for (int i = 0; i < left.size(); ++i) {
+        if(!left.empty() && left[left.size()-1] == '*') isleft = false;
+        if(!up.empty() && up[up.size()-1] == '*') isup = false;
+        for (int i = 1; i < left.size(); ++i) {
             if (ops.find(left[i]) != string::npos && ops.find(left[i-1]) != string::npos) isleft = false;
         }
-        for (int i = 0; i < up.size(); ++i) {
+        for (int i = 1; i < up.size(); ++i) {
             if (ops.find(up[i]) != string::npos && ops.find(up[i-1]) != string::npos) isup = false;
         }
         if (isleft) {
@@ -304,6 +305,7 @@ void Map::SpawnGhosts()
             Cell* curCell = equals[i]->parent->parent;
             for (char c : leftCalc) {
                 Cell* nextCell = curCell->GetNeighbor(Direction::RIGHT);
+                if (!nextCell) break;
                 if (!nextCell->GetObject()) {
                     nextCell->InitObject(ObjectType::GHOST);
                     nextCell->GetObject()->InitItem(c);
@@ -335,6 +337,7 @@ void Map::SpawnGhosts()
             Cell* curCell = equals[i]->parent->parent;
             for (char c : upCalc) {
                 Cell* nextCell = curCell->GetNeighbor(Direction::DOWN);
+                if (!nextCell) break;
                 if (!nextCell->GetObject()) {
                     nextCell->InitObject(ObjectType::GHOST);
                     nextCell->GetObject()->InitItem(c);
@@ -377,7 +380,7 @@ void Map::RemoveGhosts()
         if (c && c->parent) {
             c->parent->RemoveObject();
         }
-        delete c;
+        // delete c;
     }
     this->objects.at(ObjectType::GHOST).clear();
 
